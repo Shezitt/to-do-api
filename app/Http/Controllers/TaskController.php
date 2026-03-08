@@ -118,8 +118,8 @@ class TaskController extends Controller
     {
         $dates = Task::where('status', 'done')
             ->whereNotNull('completed_date')
-            ->distinct()
-            ->pluck('completed_date');
+            ->selectRaw('DISTINCT TO_CHAR(completed_date, \'YYYY-MM-DD\') as date')
+            ->pluck('date');
 
         return response()->json($dates);
     }
