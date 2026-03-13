@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Task extends Model
 {
@@ -13,6 +14,7 @@ class Task extends Model
         'order_index',
         'completed_date',
         'completed_at',
+        'category_id',
     ];
 
     protected function casts(): array
@@ -21,6 +23,12 @@ class Task extends Model
             'completed_date' => 'date:Y-m-d',
             'completed_at' => 'datetime',
             'order_index' => 'integer',
+            'category_id' => 'integer',
         ];
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 }

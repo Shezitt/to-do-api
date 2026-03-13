@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,3 +12,7 @@ Route::patch('/tasks/{task}/undo', [TaskController::class, 'undo']);
 Route::delete('/tasks/{task}', [TaskController::class, 'destroy']);
 Route::get('/tasks/search', [TaskController::class, 'search']);
 Route::get('/tasks/dates', [TaskController::class, 'completedDates']);
+
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::post('/categories', [CategoryController::class, 'store']);
+Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);

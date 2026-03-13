@@ -34,6 +34,7 @@ class TaskController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'category_id' => 'nullable|integer|exists:categories,id',
         ]);
 
         $maxOrder = Task::where('status', 'pending')->max('order_index') ?? -1;
@@ -43,6 +44,7 @@ class TaskController extends Controller
             'description' => $validated['description'] ?? null,
             'status' => 'pending',
             'order_index' => $maxOrder + 1,
+            'category_id' => $validated['category_id'] ?? null,
         ]);
 
         return response()->json($task, 201);
